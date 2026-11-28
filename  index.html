@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,73 +7,103 @@
 <title>NeuroVision AI</title>
 
 <style>
-*{box-sizing:border-box}
-body{
+*{
+box-sizing:border-box;
 margin:0;
+padding:0;
+}
+
+body{
 font-family:Arial,sans-serif;
-background:#0b1020;
+background:#080d1a;
 color:white;
 }
+
 header{
-padding:20px;
-background:#151e38;
+padding:22px;
+background:#111a30;
 text-align:center;
-color:#65e5dc;
-font-size:22px;
+color:#60a5fa;
+font-size:25px;
 font-weight:bold;
 }
+
 .hero{
 text-align:center;
 padding:55px 15px;
 }
+
 .hero h1{
-font-size:38px;
-color:#8c9cff;
+font-size:35px;
+color:#60a5fa;
 }
+
 .hero p{
 color:#bdc7e5;
+margin-top:15px;
 line-height:1.7;
 }
+
 .container{
 max-width:950px;
 margin:auto;
 padding:20px;
 }
+
 .grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-gap:20px;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
 }
+
 .card{
-background:#182342;
+background:#151e38;
 padding:25px;
-border-radius:16px;
-border:1px solid #35446e;
+border-radius:15px;
+border:1px solid #263b63;
 }
-.card h2{color:#65e5dc}
+
+.card h2{
+color:#60a5fa;
+margin-bottom:15px;
+}
+
 button{
-background:#727fff;
+background:#2563eb;
 color:white;
-border:0;
-padding:12px 18px;
-border-radius:9px;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+margin-top:15px;
 cursor:pointer;
 }
+
 input,textarea{
 width:100%;
-padding:12px;
-margin:10px 0;
+padding:13px;
+margin-top:12px;
 border-radius:8px;
-border:1px solid #555;
+border:1px solid #334155;
+background:#0b1224;
+color:white;
 }
-.result{
-color:#65e5dc;
+
+#preview{
+max-width:100%;
 margin-top:15px;
+border-radius:10px;
 }
+
+#answer{
+margin-top:15px;
+color:#86efac;
+line-height:1.6;
+}
+
 footer{
 text-align:center;
-padding:30px;
-color:#aab5d2;
+padding:25px;
+color:#94a3b8;
 }
 </style>
 </head>
@@ -83,22 +114,109 @@ color:#aab5d2;
 
 <section class="hero">
 <h1>Welcome to NeuroVision AI</h1>
-<p>Intelligent Learning & Prediction System</p>
-<p>Explore Artificial Intelligence and Machine Learning.</p>
-<button onclick="document.getElementById('tools').scrollIntoView()">
-Explore AI Tools
-</button>
+<p>Your Smart AI Powered Digital Assistant</p>
+<p>Explore Artificial Intelligence with one platform.</p>
 </section>
 
 <div class="container">
-<h1 id="tools">Our AI Tools</h1>
 
 <div class="grid">
 
 <div class="card">
-<h2>🤖 AI Text Analyzer</h2>
-<p>Analyze your text sentiment.</p>
-<textarea id="text" placeholder="Enter your text"></textarea>
-<button onclick="analyze()">Analyze Text</button>
-<p class="result" id="result"></p>
-</div
+<h2>🤖 AI Chat Assistant</h2>
+<p>Ask your questions to the assistant.</p>
+<input id="question" placeholder="Type your question">
+<button onclick="askAI()">Ask AI</button>
+<div id="answer"></div>
+</div>
+
+<div class="card">
+<h2>🖼️ AI Image Studio</h2>
+<p>Upload an image to preview it.</p>
+<input type="file" accept="image/*" onchange="showImage(event)">
+<img id="preview">
+</div>
+
+<div class="card">
+<h2>🎙️ Voice Assistant</h2>
+<p>Use your voice to enter text.</p>
+<button onclick="startVoice()">Start Voice</button>
+<p id="voiceText"></p>
+</div>
+
+<div class="card">
+<h2>🧠 About NeuroVision</h2>
+<p>
+NeuroVision AI is an AI learning and
+digital assistant platform designed
+to explore modern technology.
+</p>
+</div>
+
+</div>
+</div>
+
+<footer>
+© 2026 NeuroVision AI | All Rights Reserved
+</footer>
+
+<script>
+
+function askAI(){
+
+let q=document.getElementById("question").value;
+
+if(!q.trim()){
+document.getElementById("answer").innerText=
+"Please enter a question.";
+return;
+}
+
+document.getElementById("answer").innerText=
+"Hello! Your question is: "+q+
+". AI connection will be added in the next development stage.";
+
+}
+
+function showImage(event){
+
+let file=event.target.files[0];
+
+if(file){
+document.getElementById("preview").src=
+URL.createObjectURL(file);
+}
+
+}
+
+function startVoice(){
+
+if(!('webkitSpeechRecognition' in window) &&
+   !('SpeechRecognition' in window)){
+alert("Voice recognition is not supported in this browser.");
+return;
+}
+
+let SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+let recognition=new SpeechRecognition();
+
+recognition.lang="hi-IN";
+
+recognition.onresult=function(event){
+
+document.getElementById("voiceText").innerText=
+event.results[0][0].transcript;
+
+};
+
+recognition.start();
+
+}
+
+</script>
+
+</body>
+</html>
