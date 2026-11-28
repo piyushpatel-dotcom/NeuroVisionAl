@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroVision AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#0b1020;
+color:white;
+}
+header{
+padding:20px;
+background:#151e38;
+text-align:center;
+color:#65e5dc;
+font-size:22px;
+font-weight:bold;
+}
+.hero{
+text-align:center;
+padding:55px 15px;
+}
+.hero h1{
+font-size:38px;
+color:#8c9cff;
+}
+.hero p{
+color:#bdc7e5;
+line-height:1.7;
+}
+.container{
+max-width:950px;
+margin:auto;
+padding:20px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+}
+.card{
+background:#182342;
+padding:25px;
+border-radius:16px;
+border:1px solid #35446e;
+}
+.card h2{color:#65e5dc}
+button{
+background:#727fff;
+color:white;
+border:0;
+padding:12px 18px;
+border-radius:9px;
+cursor:pointer;
+}
+input,textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #555;
+}
+.result{
+color:#65e5dc;
+margin-top:15px;
+}
+footer{
+text-align:center;
+padding:30px;
+color:#aab5d2;
+}
+</style>
+</head>
+
+<body>
+
+<header>✦ NeuroVision AI</header>
+
+<section class="hero">
+<h1>Welcome to NeuroVision AI</h1>
+<p>Intelligent Learning & Prediction System</p>
+<p>Explore Artificial Intelligence and Machine Learning.</p>
+<button onclick="document.getElementById('tools').scrollIntoView()">
+Explore AI Tools
+</button>
+</section>
+
+<div class="container">
+<h1 id="tools">Our AI Tools</h1>
+
+<div class="grid">
+
+<div class="card">
+<h2>🤖 AI Text Analyzer</h2>
+<p>Analyze your text sentiment.</p>
+<textarea id="text" placeholder="Enter your text"></textarea>
+<button onclick="analyze()">Analyze Text</button>
+<p class="result" id="result"></p>
+</div
